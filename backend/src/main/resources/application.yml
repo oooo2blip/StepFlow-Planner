@@ -1,12 +1,27 @@
+# ============================================
+# Step Flow Planner 应用配置
+# ============================================
+
 server:
   port: 8080
 
+# ============================================
+# Spring 核心配置
+# ============================================
 spring:
   application:
     name: stepflow-planner
   
+  # ============================================
+  # 数据库配置 - SQLite
+  # ============================================
   datasource:
-    url: jdbc:sqlite:./data/stepflow.db
+    # 数据库 URL 配置说明：
+    # - 默认使用用户主目录下的 .stepflow/data 文件夹
+    # - Windows: C:\Users\用户名\.stepflow\data\stepflow.db
+    # - Linux/Mac: ~/.stepflow/data/stepflow.db
+    # - 可通过环境变量 APP_DATA_DIR 自定义数据目录
+    url: jdbc:sqlite:${app.data.dir:${user.home}/.stepflow/data}/stepflow.db
     driver-class-name: org.sqlite.JDBC
   
   jpa:
@@ -18,7 +33,19 @@ spring:
       hibernate:
         format_sql: true
 
+# ============================================
+# 日志配置
+# ============================================
 logging:
   level:
-    com.stepflow: DEBUG
-    org.hibernate.SQL: DEBUG
+    com.stepflow: INFO
+    org.hibernate.SQL: WARN
+
+# ============================================
+# 自定义应用配置
+# ============================================
+app:
+  # 数据目录配置
+  # 优先级：环境变量 APP_DATA_DIR > 此处配置 > 默认值 ${user.home}/.stepflow/data
+  data:
+    dir: ${APP_DATA_DIR:}
