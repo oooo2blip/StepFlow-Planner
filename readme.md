@@ -43,7 +43,10 @@
 StepFlow-Planner/
 ├── backend/                    # Spring Boot 后端
 │   ├── src/main/java/com/stepflow/planner/
-│   │   ├── config/            # 配置类 (CORS 配置)
+│   │   ├── config/            # 配置类
+│   │   │   ├── CorsConfig.java           # CORS 跨域配置
+│   │   │   ├── DataDirConfig.java        # 数据目录配置 (核心)
+│   │   │   └── DataSourceConfig.java     # 数据源配置
 │   │   ├── controller/        # REST API 控制器
 │   │   ├── dto/               # 数据传输对象
 │   │   ├── entity/            # 实体类
@@ -52,7 +55,8 @@ StepFlow-Planner/
 │   │   ├── repository/        # 数据访问层
 │   │   └── service/           # 业务逻辑层
 │   ├── src/main/resources/
-│   │   └── application.yml    # 应用配置
+│   │   └── application.yml    # 应用配置 (详细注释)
+│   ├── data/                   # 旧数据目录 (已废弃)
 │   └── pom.xml                # Maven 依赖
 ├── frontend/                   # Vue 前端
 │   ├── src/
